@@ -7,17 +7,115 @@
 
     <!-- CSS External -->
     <link rel="stylesheet" href="css\style.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #552aac;
+            margin: 0;
+            padding: 20px;
+        }
+        header, footer {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .todo-app {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ff8400;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .input-section {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        #todo-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #000000;
+            border-radius: 4px;
+        }
+        #add-btn {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border: none;
+            background-color: #299b0c;
+            color: rgb(0, 0, 0);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #add-btn:hover {
+            background-color: #00ff37;
+        }
+        #todo-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+        </style>
     
     <!-- Header Section -->
-    <header></header>
+    <header>
+        <h1 class="text-3xl font-bold">My ToDo List</h1>
+    </header>
 
     <!-- Main Section -->
-    <main></main>
+    <main>
+
+        <!-- ToDo Input Section -->
+        <section id="todo-input-section" class="todo-app input-section mb-4">
+           <form>
+
+                <input type="text" id="todo-input" placeholder="Add a new task...">
+                <input type="date" id="todo-date-input" placeholder="select due date">
+                <button type="button" id="add-btn" onclick="validateInput();">Add</button>   
+                
+            </form>
+        </section>
+
+        <section class="flex justify-center gap-4 mb-4">
+            <!-- Filter Inputs -->
+            <input type="text" id="filter-input" placeholder="Cari tugas..." class="px-2 py-1 rounded border">
+            <label class="flex items-center gap-1">
+                <input type="checkbox" id="filter-completed">
+                Selesai
+            </label>
+            <!-- Filter Tasks -->
+            <button class="bg-yellow-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" onclick="filterTodos();">
+                Filter Tasks
+            </button>
+            <button class="bg-red-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" onclick="deleteAllTodos();">
+                Delete All Tasks
+            </button>
+        </section>
+
+        <!-- ToDo List Section -->
+        <section class="todo-app">
+            <h2 class="text-2xl font-bold mb-4 text-center">List of ToDo</h2>
+            <ul id="todo-list" class="text-center">
+                <!-- List items will be rendered here -->
+            </ul>
+    </main>
 
     <!-- Footer Section -->
-    <footer></footer>
+    <footer class="mt-8">
+        <p>&copy; 2025 Hilalzidane's ToDo List</p>
+    </footer>
+
     <!-- JavaScript External -->
     <script src="js\script.js"></script>
 </body>
